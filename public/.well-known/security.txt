@@ -1,0 +1,5 @@
+# Security policy contact information for BILTECH SECURITY LTD
+Contact: mailto:biltechsecurity@gmail.com
+Preferred-Languages: en, rw
+# TODO: Update Canonical URL with your live domain
+Canonical: https://biltechsecurity.example/.well-known/security.txt
