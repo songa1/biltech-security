@@ -12,13 +12,13 @@ export interface PhoneLine {
   whatsappNumber: string;
 }
 
-export interface ServiceCategory {
-  id: string;
-  icon: 'extinguisher' | 'flame' | 'camera';
-  title: string;
-  description: string;
-  items: string[];
-  whatsappMessage: string;
+export interface TeamPhoto {
+  src: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+  objectPosition?: string;
 }
 
 export const WHATSAPP_DEFAULT_MESSAGE =
@@ -31,7 +31,7 @@ export function buildWhatsAppUrl(phoneDigits: string, message = WHATSAPP_DEFAULT
 export const COMPANY_INFO = {
   brandShort: 'BILTECH SECURITY',
   legalName: 'BILTECH SECURITY LTD',
-  logoSrc: '/assets/aistudio/logo_transparent.png',
+  logoSrc: '/assets/optimized/logo.webp',
   logoAlt: 'BILTECH SECURITY LTD official logo',
   country: 'Rwanda',
   tagline: 'Fire Safety & Security Systems in Rwanda',
@@ -82,33 +82,33 @@ export const SITE_COPY = {
   nav: [
     { label: 'Home', href: '#home' },
     { label: 'About', href: '#about' },
-    { label: 'Services', href: '#services' },
-    { label: 'Why Us', href: '#why-us' },
+    { label: 'Systems', href: '#services' },
+    { label: 'Our Work', href: '#our-work' },
     { label: 'Contact', href: '#contact' },
   ],
   headerCta: 'Call Now',
   hero: {
     headline: 'Protecting People, Property and Businesses.',
     subheadline:
-      'Fire safety equipment and professional security systems across Rwanda — supplied, installed, maintained and tested with care.',
+      'Complete fire suppression, fire alarms, fire extinguishers, CCTV surveillance, access control and intruder alarm systems across Rwanda — supplied, installed, maintained and tested.',
     primaryWhatsAppLabel: 'WhatsApp Us',
     primaryCallLabel: 'Call Now',
-    secondaryLinkLabel: 'View Our Services',
+    secondaryLinkLabel: 'Explore Our Systems',
     trustPoints: [
-      'Fire Safety',
+      'Fire Suppression & Alarms',
+      'Fire Extinguishers',
       'CCTV & Access Control',
       'Installation & Maintenance',
-      'Inspection & Testing',
     ],
     imageSrc:
-      '/assets/aistudio/engineer_at_work_with_company_name_on_back_best_quality_picture_4436e279.jpeg',
+      '/assets/optimized/engineer_at_work_with_company_name_on_back_best_quality_picture_4436e279.webp',
     imageAlt:
-      'BILTECH SECURITY LTD technician wearing branded vest and hard hat installing ceiling equipment',
+      'BILTECH SECURITY LTD technician wearing branded vest and hard hat installing fire suppression hardware',
   },
   about: {
     sectionTitle: 'About BILTECH SECURITY LTD',
     intro:
-      'BILTECH SECURITY LTD delivers practical fire safety and electronic security system solutions for homes, offices, commercial buildings, and industrial facilities across Rwanda.',
+      'BILTECH SECURITY LTD delivers practical fire safety and electronic security system solutions for homes, offices, schools, commercial buildings, and industrial facilities across Rwanda.',
     commitmentLabel: 'Our Commitment',
     values: [
       {
@@ -135,81 +135,49 @@ export const SITE_COPY = {
     ],
   },
   services: {
-    sectionTitle: 'Our Services',
+    sectionTitle: 'Our Fire Safety & Security Systems',
     intro:
-      'Complete fire protection and electronic security solutions tailored to your building or business.',
-    requestButtonLabel: 'Request this service',
-    visualCards: [
+      'Select any system below to open its full page with solutions, services, and real installation photos.',
+    exploreLabel: 'View system details',
+  },
+  fieldWork: {
+    sectionTitle: 'Our Team & Field Work',
+    intro:
+      'Real installations, equipment servicing, and on-site engineering carried out by BILTECH SECURITY LTD across Rwanda.',
+    photos: [
       {
-        imageSrc: '/assets/aistudio/fire_extinguishers_best_quality_picture_199a215d.jpeg',
-        imageAlt:
-          'Range of CO2, dry powder, foam and water fire extinguishers supplied and serviced by BILTECH SECURITY LTD',
-        width: 1280,
-        height: 960,
-        caption: 'Fire extinguisher supply, refilling, inspection and servicing (CO2, Powder, Foam & Water)',
+        src: '/assets/optimized/founder_at_work_6c0d3720.webp',
+        alt: 'BILTECH SECURITY LTD engineer beside a live multi-channel CCTV monitor and rack',
+        caption: 'Live CCTV system commissioning and monitoring verification',
+        width: 1040,
+        height: 780,
+        objectPosition: 'object-top',
       },
       {
-        imageSrc: '/assets/aistudio/cctv_4_8e6cca73.jpeg',
-        imageAlt:
-          'Live multi-camera CCTV surveillance monitor displaying indoor and outdoor security views',
+        src: '/assets/optimized/team_at_work_afab440e.webp',
+        alt: 'BILTECH SECURITY LTD field team on assignment at Groupe Scolaire Marie Merci Kibeho',
+        caption: 'Field engineering team on site at Groupe Scolaire Marie Merci Kibeho',
         width: 1080,
         height: 1080,
-        caption: 'CCTV camera installation, multi-screen monitoring and maintenance',
+        objectPosition: 'object-top',
       },
       {
-        imageSrc: '/assets/aistudio/acces_control_door_lock_a28bd02c.jpeg',
-        imageAlt:
-          'Biometric fingerprint and keypad access control and time attendance terminal mounted beside a door',
+        src: '/assets/optimized/team_3bfd48f4.webp',
+        alt: 'BILTECH SECURITY LTD technicians wearing high-visibility vests on site',
+        caption: 'Technicians preparing for outdoor inspection and installation work',
+        width: 780,
+        height: 1040,
+        objectPosition: 'object-top',
+      },
+      {
+        src: '/assets/optimized/team_selfie_71a0d498.webp',
+        alt: 'BILTECH SECURITY LTD installation crew traveling between client sites in Rwanda',
+        caption: 'Installation and servicing crew supporting clients across Rwanda',
         width: 1080,
         height: 1080,
-        caption: 'Access control and time and attendance systems installation and maintenance',
+        objectPosition: 'object-top',
       },
-    ],
-    categories: [
-      {
-        id: 'fire-extinguisher-services',
-        icon: 'extinguisher',
-        title: 'Fire Extinguisher Services',
-        description:
-          'Complete supply, refilling, inspection and ongoing care to keep your portable extinguishers ready for use.',
-        items: [
-          'Fire Extinguisher Refilling',
-          'Fire Extinguisher Inspection',
-          'Fire Extinguisher Servicing',
-          'Fire Extinguisher Maintenance',
-          'Supply of Fire Extinguishers and Fire Safety Equipment',
-        ],
-        whatsappMessage:
-          'Hello BILTECH SECURITY, I would like to ask about your Fire Extinguisher Services.',
-      },
-      {
-        id: 'fire-fighting-systems',
-        icon: 'flame',
-        title: 'Fire Fighting Systems',
-        description:
-          'Dedicated fire suppression systems designed to help protect high-risk rooms, equipment and facilities.',
-        items: ['Fire Suppression Systems'],
-        whatsappMessage:
-          'Hello BILTECH SECURITY, I would like to ask about your Fire Fighting Systems (Fire Suppression Systems).',
-      },
-      {
-        id: 'security-systems-services',
-        icon: 'camera',
-        title: 'Security Systems Services',
-        description:
-          'End-to-end installation, maintenance, testing and troubleshooting for modern premises security.',
-        items: [
-          'CCTV Cameras Installation and Maintenance',
-          'Access Control Systems Installation and Maintenance',
-          'Time and Attendance Systems Installation and Maintenance',
-          'Fire Alarm Systems Installation and Maintenance',
-          'Intruder Alarm Systems Installation and Maintenance',
-          'Security Systems Inspection, Testing and Troubleshooting',
-        ],
-        whatsappMessage:
-          'Hello BILTECH SECURITY, I would like to ask about your Security Systems Services.',
-      },
-    ] satisfies ServiceCategory[],
+    ] satisfies TeamPhoto[],
   },
   whyUs: {
     sectionTitle: 'Why Choose Us',
@@ -221,7 +189,7 @@ export const SITE_COPY = {
         icon: 'shield' as const,
         title: 'Complete Fire & Security Under One Roof',
         description:
-          'Coordinate fire extinguishers, suppression, alarms, CCTV and access control through one dependable partner.',
+          'Coordinate fire suppression, fire alarms, extinguishers, CCTV, access control and intruder alarms through one dependable partner.',
       },
       {
         id: 'lifecycle',
@@ -295,6 +263,7 @@ export const SITE_COPY = {
     socialHeading: 'Connect With Us',
   },
   footer: {
+    systemsHeading: 'Systems',
     quickLinksHeading: 'Quick Links',
     contactHeading: 'Direct Contact',
     socialHeading: 'Follow Us',

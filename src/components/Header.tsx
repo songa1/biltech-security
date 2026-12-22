@@ -1,8 +1,19 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { SERVICE_PAGES, type ServiceSlug } from '../content/servicePages';
 import { COMPANY_INFO, SITE_COPY, buildWhatsAppUrl } from '../content/siteContent';
 import { CloseIcon, MenuIcon, PhoneIcon, WhatsAppIcon } from './Icons';
 
-export const Header: React.FC = () => {
+interface HeaderProps {
+  activeServiceSlug: ServiceSlug | null;
+  onNavigateHome: (sectionId?: string) => void;
+  onNavigateService: (slug: ServiceSlug) => void;
+}
+
+export const Header: React.FC<HeaderProps> = ({
+  activeServiceSlug,
+  onNavigateHome,
+  onNavigateService,
+}) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -61,6 +72,24 @@ export const Header: React.FC = () => {
     };
   }, [isMenuOpen]);
 
+  const handleNavClick = (event: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    event.preventDefault();
+    const sectionId = href.startsWith('#') ? href.slice(1) : undefined;
+    setIsMenuOpen(false);
+    onNavigateHome(sectionId);
+  };
+
+  const handleBrandClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
+    setIsMenuOpen(false);
+    onNavigateHome();
+  };
+
+  const handleServiceSelect = (slug: ServiceSlug) => {
+    setIsMenuOpen(false);
+    onNavigateService(slug);
+  };
+
   const closeMenu = () => {
     setIsMenuOpen(false);
     menuButtonRef.current?.focus();
@@ -76,13 +105,14 @@ export const Header: React.FC = () => {
         {/* Zone 1: Single-line Brand Logo & Wordmark */}
         <a
           href="#home"
+          onClick={handleBrandClick}
           className="flex items-center gap-2.5 text-base sm:text-lg font-bold tracking-tight text-[var(--text-primary)] whitespace-nowrap shrink-0"
         >
           <img
             src={COMPANY_INFO.logoSrc}
             alt={COMPANY_INFO.logoAlt}
-            width={803}
-            height={522}
+            width={320}
+            height={208}
             className="h-9 sm:h-10 w-auto object-contain shrink-0"
           />
           <span>{COMPANY_INFO.brandShort}</span>
@@ -93,15 +123,23 @@ export const Header: React.FC = () => {
           aria-label="Primary navigation"
           className="hidden md:flex items-center gap-6 text-sm font-medium text-[var(--text-secondary)]"
         >
-          {SITE_COPY.nav.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="py-1 whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-[var(--text-primary)] hover:underline underline-offset-4 decoration-2 decoration-[var(--color-accent)]"
-            >
-              {item.label}
-            </a>
-          ))}
+          {SITE_COPY.nav.map((item) => {
+            const isActive = activeServiceSlug !== null && item.href === '#services';
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={(event) => handleNavClick(event, item.href)}
+                className={`py-1 whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-[var(--text-primary)] hover:underline underline-offset-4 decoration-2 decoration-[var(--color-accent)] ${
+                  isActive
+                    ? 'text-[var(--text-primary)] underline underline-offset-4 decoration-2 decoration-[var(--color-accent)]'
+                    : ''
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
         </nav>
 
         {/* Zone 3: Single Primary Action + Mobile Menu Trigger */}
@@ -138,20 +176,50 @@ export const Header: React.FC = () => {
           aria-label="Mobile navigation"
           className="md:hidden fixed inset-x-0 top-16 bottom-0 z-50 flex flex-col justify-between bg-[var(--bg-surface)] border-t border-[var(--border-hairline)] px-4 py-6 overflow-y-auto"
         >
-          <nav aria-label="Mobile links" className="flex flex-col divide-y divide-[var(--border-hairline)]">
-            {SITE_COPY.nav.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setIsMenuOpen(false)}
-                className="flex items-center min-h-[48px] py-3 text-base font-semibold text-[var(--text-primary)] hover:text-[var(--color-accent)]"
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
+          <div className="space-y-6">
+            <nav aria-label="Mobile links" className="flex flex-col divide-y divide-[var(--border-hairline)]">
+              {SITE_COPY.nav.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={(event) => handleNavClick(event, item.href)}
+                  className="flex items-center min-h-[48px] py-2.5 text-base font-semibold text-[var(--text-primary)] hover:text-[var(--color-accent)]"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </nav>
 
-          <div className="pt-6 border-t border-[var(--border-hairline)] flex flex-col gap-3">
+            <div>
+              <p className="text-xs font-semibold tracking-wide uppercase text-[var(--text-muted)] mb-2">
+                Our Systems
+              </p>
+              <div className="grid grid-cols-1 gap-1.5">
+                {SERVICE_PAGES.map((service) => {
+                  const active = activeServiceSlug === service.slug;
+                  return (
+                    <a
+                      key={service.slug}
+                      href={`/services/${service.slug}`}
+                      onClick={(event) => {
+                        event.preventDefault();
+                        handleServiceSelect(service.slug);
+                      }}
+                      className={`flex min-h-[44px] w-full items-center rounded-md px-3 text-left text-sm font-semibold transition-colors ${
+                        active
+                          ? 'bg-[var(--color-accent-tint)] text-[var(--color-accent)]'
+                          : 'bg-[var(--bg-canvas)] text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]'
+                      }`}
+                    >
+                      {service.navLabel}
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-6 pt-6 border-t border-[var(--border-hairline)] flex flex-col gap-3">
             <a
               href={buildWhatsAppUrl(primaryLine.whatsappNumber)}
               target="_blank"

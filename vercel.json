@@ -1,4 +1,14 @@
 {
+  "rewrites": [
+    {
+      "source": "/services/:slug",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/((?!assets/|favicon\\.svg|robots\\.txt|sitemap\\.xml|\\.well-known/).*)",
+      "destination": "/index.html"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
